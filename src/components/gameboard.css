@@ -1,0 +1,33 @@
+.board {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background-color: #000;
+  margin: 40px auto;
+}
+
+.paddle {
+  position: absolute;
+  width: 10px;
+  height: 80px;
+  background-color: #fff;
+  /* top: 160px; */
+}
+
+.paddle.left {
+  left: 20px;
+}
+
+.paddle.right {
+  right: 20px;
+}
+
+.ball {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+  border-radius: 50%;
+  top: 193px;
+  left: 293px;
+}
