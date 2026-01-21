@@ -8,10 +8,10 @@ const Gameboard = () => {
   useEffect(() => {
     const handleKeyDown = (event) => {
       event.preventDefault();
-      if (event.key === "w") {
+      if (event.key === "w" || event.key === "W") {
         setLeftPaddle((prev) => prev - 20);
       }
-      if (event.key === "s") {
+      if (event.key === "s" || event.key === "S") {
         setLeftPaddle((prev) => prev + 20);
       }
       if (event.key === "ArrowUp") {
