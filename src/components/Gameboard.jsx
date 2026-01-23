@@ -1,32 +1,43 @@
 import react, { useState, useEffect } from "react";
 import "./gameboard.css";
 
+const boardHeight = 400;
+const paddleHeight = 80;
+
 const Gameboard = () => {
-  const [leftPaddle, setLeftPaddle] = useState(150);
-  const [rightPaddle, setRightPaddle] = useState(150);
+  const [leftPaddle, setLeftPaddle] = useState(160);
+  const [rightPaddle, setRightPaddle] = useState(160);
+
+  const handleKeyDown = (event) => {
+    event.preventDefault();
+    // console.log(leftPaddle);
+
+    if (leftPaddle > 0 && (event.key === "w" || event.key === "W")) {
+      setLeftPaddle((prev) => prev - 20);
+    }
+
+    if (
+      leftPaddle < boardHeight - paddleHeight &&
+      (event.key === "s" || event.key === "S")
+    ) {
+      setLeftPaddle((prev) => prev + 20);
+    }
+
+    if (rightPaddle > 0 && event.key === "ArrowUp") {
+      setRightPaddle((prev) => prev - 20);
+    }
+    if (rightPaddle < boardHeight - paddleHeight && event.key === "ArrowDown") {
+      setRightPaddle((prev) => prev + 20);
+    }
+    console.log("User pressed: ", event.key);
+  };
 
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      event.preventDefault();
-      if (event.key === "w" || event.key === "W") {
-        setLeftPaddle((prev) => prev - 20);
-      }
-      if (event.key === "s" || event.key === "S") {
-        setLeftPaddle((prev) => prev + 20);
-      }
-      if (event.key === "ArrowUp") {
-        setRightPaddle((prev) => prev - 20);
-      }
-      if (event.key === "ArrowDown") {
-        setRightPaddle((prev) => prev + 20);
-      }
-      console.log("User pressed: ", event.key);
-    };
-    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [leftPaddle, rightPaddle]);
 
   return (
     <div className="board">
